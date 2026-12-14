@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta name="AIGC" content="{&quot;AIGC&quot;:{&quot;Label&quot;:&quot;1&quot;,&quot;ContentProducer&quot;:&quot;001191440300618839254000000&quot;,&quot;ProduceID&quot;:&quot;art_30559910a292&quot;,&quot;ReservedCode1&quot;:&quot;&quot;,&quot;ContentPropagator&quot;:&quot;001191440300618839254000000&quot;,&quot;PropagateID&quot;:&quot;art_30559910a292&quot;,&quot;ReservedCode2&quot;:&quot;&quot;}}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新建审查规则 - 智能合同</title>
+    <style>
+        /* ========== Design Tokens ========== */
+        :root {
+            --bg-gradient-start: #E0E1F5;
+            --bg-gradient-end: #F2F1E3;
+            --bg-body: #FFFFFF;
+            --bg-navigation: #F1F6FA;
+            --bg-nav-active: #ECF1F5;
+            --bg-nav-current: #FFFFFF;
+            --bg-card: #F9FAFC;
+            --bg-segmented: #F7F8FA;
+            --bg-input: #FFFFFF;
+            --bg-gray: #FAFBFC;
+            --bg-soft: #F5F7FA;
+            --bg-blue-soft: #EEF3F8;
+            --bg-blue-soft2: #EAF1FF;
+
+            --text-primary: #000000;
+            --text-heading: #020617;
+            --text-secondary: #333333;
+            --text-label: #475569;
+            --text-muted: #64748B;
+            --text-disabled: #A3A3A3;
+            --text-nav: #0F172A;
+            --text-2: #5C5F66;
+            --text-3: #8C9099;
+
+            --color-primary: #2970FF;
+            --color-primary-hover: #1B60F0;
+            --color-danger: #FF293B;
+            --color-danger-soft: #FDEDED;
+            --color-required: #F12234;
+            --color-success: #10B981;
+            --color-success-soft: #EAF7F0;
+            --color-warning: #F59E0B;
+
+            --border-body: rgba(0, 0, 0, 0.08);
+            --border-input: #E2E8F0;
+            --border-divider: #EAEEF2;
+            --border-button-secondary: #EAE9F2;
+            --line: #E3E6EB;
+            --line-2: #D9D9D9;
+
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+            --radius-xl: 10px;
+            --radius-pill: 36px;
+
+            --space-1: 4px;
+            --space-2: 6px;
+            --space-3: 8px;
+            --space-4: 10px;
+            --space-5: 12px;
+            --space-6: 16px;
+            --space-7: 20px;
+            --space-8: 24px;
+            --space-9: 32px;
+
+            --font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-size-xs: 12px;
+            --font-size-sm: 13px;
+            --font-size-md: 14px;
+            --font-size-lg: 15px;
+            --font-weight-regular: 400;
+            --font-weight-medium: 500;
+            --font-weight-bold: 600;
+
+            --shadow-container: 0px 2px 4px rgba(0, 0, 0, 0.10), 0px 1px 1px rgba(0, 0, 0, 0.06), 0px 0px 6px rgba(0, 0, 0, 0.10);
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            font-family: var(--font-family);
+            font-size: var(--font-size-sm);
+            color: var(--text-heading);
+            background: var(--bg-soft);
+            line-height: 1.57;
+            -webkit-font-smoothing: antialiased;
+        }
+        ::selection { background: #CFE0FF; }
+
+        /* ========== Layout ========== */
+        .app { display: flex; min-height: 100vh; }
+
+        /* ========== Left Nav ========== */
+        .nav {
+            width: 200px; flex: 0 0 200px;
+            background: var(--bg-navigation);
+            border-right: 1px solid var(--border-divider);
+            display: flex; flex-direction: column;
+            position: sticky; top: 0; height: 100vh;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 10px;
+            padding: 18px 18px 14px;
+        }
+        .logo-mark {
+            width: 28px; height: 28px; border-radius: 7px;
+            background: linear-gradient(135deg, #2970FF, #5E9BFF);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 11px; font-weight: 700;
+        }
+        .logo-text { font-size: var(--font-size-lg); font-weight: 600; color: var(--text-heading); letter-spacing: .3px; }
+
+        .menu { padding: 6px 10px; overflow: auto; flex: 1; }
+        .menu-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 6px;
+            padding: 8px 10px; border-radius: var(--radius-lg);
+            color: var(--text-nav); cursor: pointer; line-height: 20px;
+            font-size: var(--font-size-sm);
+            transition: background .15s;
+        }
+        .menu-item + .menu-item { margin-top: 2px; }
+        .menu-item:hover { background: var(--bg-nav-active); }
+        .menu-item .chev { color: #9AA0A9; font-size: 10px; transition: transform .18s; }
+        .menu-item.child { padding-left: 34px; font-size: var(--font-size-xs); color: var(--text-label); }
+        .menu-group .children { overflow: hidden; }
+        .menu-group.collapsed .children { display: none; }
+        .menu-group.collapsed .chev { transform: rotate(-90deg); }
+        .menu-item.active {
+            background: var(--bg-nav-current);
+            color: var(--color-primary);
+            font-weight: var(--font-weight-medium);
+        }
+        .nav-footer {
+            padding: 10px 14px;
+            border-top: 1px solid var(--border-divider);
+            color: var(--text-muted);
+            font-size: var(--font-size-xs);
+        }
+
+        /* ========== Main ========== */
+        .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+        .topbar {
+            height: 52px; flex: 0 0 52px;
+            background: var(--bg-body);
+            border-bottom: 1px solid var(--border-divider);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 20px 0 14px;
+            position: sticky; top: 0; z-index: 30;
+        }
+        .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .back {
+            width: 28px; height: 28px; border-radius: 5px;
+            display: flex; align-items: center; justify-content: center;
+            color: #4E5159; cursor: pointer; transition: background .15s;
+        }
+        .back:hover { background: var(--bg-soft); }
+        .page-title { font-size: var(--font-size-lg); font-weight: 600; color: var(--text-heading); }
+        .page-sub { color: var(--text-3); font-size: var(--font-size-xs); margin-left: 6px; font-weight: 400; }
+        .topbar-right { display: flex; align-items: center; gap: 8px; }
+
+        /* ========== Buttons ========== */
+        .btn {
+            height: 32px; padding: 0 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--line-2);
+            background: #fff; color: #3D4047;
+            font-size: var(--font-size-sm); cursor: pointer;
+            display: inline-flex; align-items: center; gap: 5px;
+            font-family: inherit; transition: .15s;
+        }
+        .btn:hover { border-color: #B9BEC7; color: var(--text-heading); }
+        .btn.primary { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+        .btn.primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+        .btn-link { color: var(--color-primary); cursor: pointer; font-size: var(--font-size-xs); }
+        .btn-link:hover { text-decoration: underline; }
+
+        /* ========== Content ========== */
+        .scroll { flex: 1; overflow: auto; }
+        .content {
+            max-width: 1360px; margin: 0 auto;
+            padding: 20px 24px 72px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 20px; align-items: start;
+        }
+
+        /* ========== Form Card ========== */
+        .form-card {
+            background: #fff;
+            border: 1px solid var(--border-divider);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        .section + .section { border-top: 1px solid #F0F2F5; }
+        .section-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 12px 20px;
+            background: var(--bg-gray);
+            border-bottom: 1px solid #F0F2F5;
+        }
+        .section-title {
+            font-size: var(--font-size-md);
+            font-weight: 600;
+            display: flex; align-items: center; gap: 8px;
+            color: var(--text-heading);
+        }
+        .section-title .bar {
+            width: 3px; height: 13px; border-radius: 2px;
+            background: var(--color-primary);
+        }
+        .section-desc { color: var(--text-3); font-size: var(--font-size-xs); font-weight: 400; margin-left: 2px; }
+        .section-body { padding: 18px 20px 20px; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+        .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+        .label {
+            font-size: var(--font-size-sm);
+            color: var(--text-label);
+            display: flex; align-items: center; gap: 4px; line-height: 18px;
+        }
+        .req { color: var(--color-required); font-size: var(--font-size-xs); line-height: 1; }
+        .hint { color: var(--text-3); font-size: 11.5px; font-weight: 400; }
+
+        input[type=text], select, textarea {
+            font-family: inherit; font-size: var(--font-size-sm); color: var(--text-heading);
+            border: 1px solid var(--line-2); border-radius: var(--radius-md); background: #fff;
+            width: 100%; outline: none; transition: border-color .15s, box-shadow .15s;
+        }
+        input[type=text] { height: 34px; padding: 0 10px; }
+        select {
+            height: 34px; padding: 0 28px 0 10px; appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%238C9099' stroke-width='1.4' stroke-linecap='round'/></svg>");
+            background-repeat: no-repeat; background-position: right 10px center; cursor: pointer;
+        }
+        textarea { padding: 8px 10px; line-height: 20px; resize: vertical; min-height: 64px; }
+        input::placeholder, textarea::placeholder { color: #B0B4BC; }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px rgba(41,112,255,.10);
+        }
+        input.err, select.err {
+            border-color: var(--color-danger);
+            box-shadow: 0 0 0 2px rgba(255,41,59,.08);
+        }
+        .err-msg { color: var(--color-danger); font-size: 11.5px; display: none; }
+        .err-msg.show { display: block; }
+
+        /* ========== Tag Input ========== */
+        .tag-box {
+            min-height: 72px; max-height: 240px; overflow: auto;
+            border: 1px solid var(--line-2); border-radius: var(--radius-md); background: #fff;
+            display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px;
+            padding: 6px 8px; cursor: text;
+        }
+        .tag-box:focus-within {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px rgba(41,112,255,.10);
+        }
+        .tag {
+            display: inline-flex; align-items: center; gap: 4px;
+            height: 26px; padding: 0 4px 0 10px;
+            background: var(--bg-soft); border-radius: 4px;
+            font-size: var(--font-size-xs); color: #3D4047; max-width: 100%;
+            animation: pop .15s ease-out;
+        }
+        .tag .txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+        .tag .x {
+            width: 16px; height: 16px; border-radius: 3px;
+            display: inline-flex; align-items: center; justify-content: center;
+            color: #9AA0A9; cursor: pointer; font-size: 11px; user-select: none;
+        }
+        .tag .x:hover { background: #E2E5EA; color: #4E5159; }
+        .tag.dup { animation: shake .3s; border: 1px solid #F0B4B4; }
+        .tag-input {
+            flex: 1; min-width: 120px; border: 0; outline: none;
+            height: 24px; margin-top: 1px;
+            font-family: inherit; font-size: var(--font-size-sm);
+            color: var(--text-heading); background: transparent; padding: 0;
+        }
+        .tag-input:focus { box-shadow: none; border: 0; }
+        .tag-input::placeholder { color: #B0B4BC; }
+        .tag-foot { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+        .tag-count { color: var(--text-3); font-size: var(--font-size-xs); }
+        .tag-count b { color: var(--color-primary); font-weight: 600; }
+
+        @keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+        @keyframes shake {
+            0%,100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            75% { transform: translateX(3px); }
+        }
+
+        /* ========== Advanced ========== */
+        .advanced { border-top: 1px solid #F0F2F5; }
+        .advanced-head {
+            display: flex; align-items: center; gap: 8px;
+            padding: 13px 20px; cursor: pointer; user-select: none;
+            color: #3D4047; font-size: var(--font-size-sm);
+        }
+        .advanced-head:hover { background: #FCFCFD; }
+        .advanced-head .arrow { transition: transform .2s; color: #9AA0A9; }
+        .advanced.open .advanced-head .arrow { transform: rotate(90deg); }
+        .advanced-body { display: none; padding: 4px 20px 18px; }
+        .advanced.open .advanced-body { display: block; }
+        .adv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+
+        /* ========== Mode Visibility ========== */
+        .mode-clause { display: none; }
+        body[data-type="clause"] .mode-clause { display: block; }
+        body[data-type="clause"] .mode-sens { display: none; }
+
+        /* ========== Aside ========== */
+        .aside {
+            position: sticky; top: 72px;
+            display: flex; flex-direction: column; gap: 14px;
+        }
+        .panel {
+            background: var(--bg-gray);
+            border: 1px solid var(--border-divider);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        .panel-head {
+            padding: 11px 14px;
+            border-bottom: 1px solid #EDEFF3;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .panel-title {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            display: flex; align-items: center; gap: 6px;
+            color: var(--text-heading);
+        }
+        .panel-title svg { color: var(--color-primary); }
+        .panel-body {
+            padding: 12px 14px 14px;
+            font-size: var(--font-size-xs);
+            color: #4E5159; line-height: 1.7;
+        }
+        .panel-body .row { display: flex; gap: 8px; margin-bottom: 9px; }
+        .panel-body .row:last-child { margin-bottom: 0; }
+        .panel-body .k { flex: 0 0 62px; color: var(--text-3); }
+        .panel-body .v { flex: 1; min-width: 0; }
+        .panel-sep { height: 1px; background: #EDEFF3; margin: 10px 0; }
+        .ex-block {
+            background: #fff; border: 1px solid #EDEFF3; border-radius: 5px;
+            padding: 8px 10px; margin-top: 2px; color: #3D4047; line-height: 1.65;
+        }
+        .ex-words { display: flex; flex-wrap: wrap; gap: 6px; }
+        .ex-w {
+            background: #fff; border: 1px solid #EDEFF3; border-radius: 4px;
+            padding: 2px 8px; font-size: 11.5px; color: #3D4047;
+        }
+
+        /* ========== Trier ========== */
+        .trier-result { margin-top: 10px; }
+        .trier-meta {
+            display: flex; align-items: center; gap: 8px;
+            font-size: var(--font-size-xs); color: var(--text-2); margin-bottom: 8px;
+        }
+        .badge {
+            display: inline-flex; align-items: center; height: 20px;
+            padding: 0 8px; border-radius: 10px; font-size: 11px; font-weight: 500;
+        }
+        .badge.red { background: var(--color-danger-soft); color: #C93A3A; }
+        .badge.green { background: var(--color-success-soft); color: #1B8558; }
+        .doc-preview {
+            background: #fff; border: 1px solid #EDEFF3; border-radius: 5px;
+            padding: 10px 12px; font-size: 12px; line-height: 2;
+            color: #3D4047; max-height: 190px; overflow: auto; white-space: pre-wrap;
+        }
+        .hl { background: #FFE3E3; color: #B42318; border-radius: 2px; padding: 0 1px; border-bottom: 1px solid #F3A6A6; }
+        .empty { color: #B0B4BC; }
+
+        /* ========== Toast ========== */
+        .toast-wrap {
+            position: fixed; top: 16px; left: 50%;
+            transform: translateX(-50%); z-index: 120;
+            display: flex; flex-direction: column; gap: 8px; align-items: center;
+        }
+        .toast {
+            background: #252526; color: #fff; font-size: 12.5px;
+            padding: 8px 14px; border-radius: 6px;
+            box-shadow: 0 6px 20px rgba(0,0,0,.18);
+            display: flex; align-items: center; gap: 7px;
+            animation: tin .18s ease-out;
+        }
+        .toast.err { background: #C93A3A; }
+        @keyframes tin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1240px) {
+            .content { grid-template-columns: minmax(0,1fr); }
+            .aside { position: static; order: 2; }
+        }
+        @media (max-width: 900px) {
+            .nav { display: none; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .adv-grid { grid-template-columns: 1fr; }
+        }
+        ::-webkit-scrollbar { width: 9px; height: 9px; }
+        ::-webkit-scrollbar-thumb {
+            background: #D5D9E0; border-radius: 5px;
+            border: 2px solid transparent; background-clip: content-box;
+        }
+
+        /* ========== Example Row (条款审查) ========== */
+        .example-row { display: flex; align-items: flex-start; gap: 8px; }
+        .example-row select { flex: 0 0 132px; height: 34px; }
+        .example-row input[type=text] { flex: 1; }
+    </style>
+</head>
+<body data-type="sens">
+<div class="app">
+    <!-- ================= NAV ================= -->
+    <aside class="nav">
+        <div class="logo">
+            <div class="logo-mark">AI</div>
+            <div class="logo-text">智能合同</div>
+        </div>
+        <nav class="menu">
+            <div class="menu-item">智能审查</div>
+            <div class="menu-item">智能比对</div>
+            <div class="menu-group">
+                <div class="menu-item" data-toggle="group">智能提取 <span class="chev">▾</span></div>
+                <div class="children">
+                    <div class="menu-item child">合同提取</div>
+                    <div class="menu-item child">提取记录</div>
+                    <div class="menu-item child">合同要素字段映射</div>
+                </div>
+            </div>
+            <div class="menu-item">智能问答</div>
+            <div class="menu-item">知识库</div>
+            <div class="menu-group">
+                <div class="menu-item" data-toggle="group">方案配置 <span class="chev">▾</span></div>
+                <div class="children">
+                    <div class="menu-item child">审查方案</div>
+                    <div class="menu-item child active">审查规则</div>
+                    <div class="menu-item child">提取方案</div>
+                </div>
+            </div>
+            <div class="menu-item">基础设置</div>
+        </nav>
+        <div class="nav-footer">审查类型 · 条款审查 / 敏感词审查</div>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="back" title="返回列表">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"></path></svg>
+                </div>
+                <div class="page-title">新建审查规则</div>
+                <span class="page-sub">方案配置 / 审查规则</span>
+            </div>
+            <div class="topbar-right">
+                <button class="btn" onclick="toast('已退出，未保存的修改已丢弃')">取消</button>
+                <button class="btn primary" onclick="save()">保存</button>
+            </div>
+        </header>
+
+        <div class="scroll">
+            <div class="content">
+                <!-- ============ FORM ============ -->
+                <div>
+                    <div class="form-card">
+                        <!-- 基本信息 -->
+                        <section class="section">
+                            <div class="section-head">
+                                <div class="section-title"><span class="bar"></span>基本信息</div>
+                            </div>
+                            <div class="section-body">
+                                <div class="grid-2">
+                                    <div class="field">
+                                        <div class="label"><span class="req">*</span>名称</div>
+                                        <input type="text" id="fName" placeholder="请输入，如：广告极限词审查" oninput="clearErr('fName')">
+                                        <div class="err-msg" id="fNameErr">请输入规则名称</div>
+                                    </div>
+                                    <div class="field">
+                                        <div class="label"><span class="req">*</span>适用语言</div>
+                                        <select>
+                                            <option selected="">中文</option>
+                                            <option>英文</option>
+                                            <option>中英文</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <div class="label"><span class="req">*</span>分组</div>
+                                        <select id="fGroup">
+                                            <option value="">请选择</option>
+                                            <option selected="">营销与宣传类</option>
+                                            <option>采购与付款类</option>
+                                            <option>销售与收款类</option>
+                                            <option>保密与数据类</option>
+                                            <option>通用</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <div class="label"><span class="req">*</span>风险等级</div>
+                                        <select>
+                                            <option value="">请选择</option>
+                                            <option selected="">高风险</option>
+                                            <option>中风险</option>
+                                            <option>低风险</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <div class="label"><span class="req">*</span>风险归属</div>
+                                        <select>
+                                            <option value="">请选择</option>
+                                            <option selected="">法务</option>
+                                            <option>财务</option>
+                                            <option>营销</option>
+                                            <option>采购</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <div class="label"><span class="req">*</span>审查类型</div>
+                                        <select id="fType" onchange="switchType(this.value)">
+                                            <option value="clause">条款审查</option>
+                                            <option value="sens" selected="">敏感词审查</option>
+                                        </select>
+                                        <div class="hint">敏感词审查为纯关键字检索，不经过大模型，无需填写举例说明与修改建议</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 规则内容：敏感词审查 -->
+                        <section class="section mode-sens">
+                            <div class="section-head">
+                                <div class="section-title"><span class="bar"></span>规则内容</div>
+                                <span class="hint">审查类型：敏感词审查</span>
+                            </div>
+                            <div class="section-body">
+                                <div class="field">
+                                    <div class="label"><span class="req">*</span>敏感词</div>
+                                    <!-- 标签输入：回车确认 -->
+                                    <div id="tagMode">
+                                        <div class="tag-box" id="tagBox">
+                                            <input class="tag-input" id="tagInput" autocomplete="off" placeholder="输入敏感词后按回车确认">
+                                        </div>
+                                        <div class="tag-foot">
+                                            <span class="tag-count">已添加 <b id="tagCount">0</b> 个</span>
+                                        </div>
+                                        <div class="err-msg" id="tagErr">请至少添加 1 个敏感词</div>
+                                    </div>
+                                </div>
+
+                                <div class="field" style="margin-top:16px;">
+                                    <div class="label">风险说明</div>
+                                    <textarea id="fNote" placeholder="命中敏感词时展示的风险说明；不填则默认提示「合同中出现敏感词『××』，请确认」" style="min-height:60px;"></textarea>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 规则内容：条款审查 -->
+                        <section class="section mode-clause">
+                            <div class="section-head">
+                                <div class="section-title"><span class="bar"></span>规则内容</div>
+                                <span class="hint">审查类型：条款审查</span>
+                            </div>
+                            <div class="section-body">
+                                <div class="field">
+                                    <div class="label"><span class="req">*</span>检索关键字</div>
+                                    <input type="text" placeholder="提示大模型需要检索的关键字">
+                                </div>
+                                <div class="field" style="margin-top:14px;">
+                                    <div class="label">检索规则</div>
+                                    <input type="text" placeholder="提示大模型如何识别合同内容是否包含需要审查的规则内容">
+                                </div>
+                                <div class="field" style="margin-top:14px;">
+                                    <div class="label">审查逻辑</div>
+                                    <textarea placeholder="请输入规则判断的思路步骤"></textarea>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 举例说明（仅条款审查） -->
+                        <section class="section mode-clause">
+                            <div class="section-head">
+                                <div class="section-title"><span class="bar"></span>举例说明</div>
+                            </div>
+                            <div class="section-body">
+                                <div id="exampleList" style="display:flex;flex-direction:column;gap:10px;"></div>
+                                <div style="margin-top:10px;">
+                                    <span class="btn-link" onclick="addExample()">+ 添加示例</span>
+                                    <span class="hint" style="margin-left:12px;">示例用于说明规则意图，参与规则自测，不参与实际判定</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 修改建议（仅条款审查） -->
+                        <section class="section mode-clause">
+                            <div class="section-head">
+                                <div class="section-title"><span class="bar"></span>修改建议</div>
+                            </div>
+                            <div class="section-body">
+                                <div class="field">
+                                    <textarea placeholder="审查不通过时调整建议（若不填写，AI将根据原文情况给出修改建议）"></textarea>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 高级设置 -->
+                        <div class="advanced" id="advanced">
+                            <div class="advanced-head" onclick="document.getElementById('advanced').classList.toggle('open')">
+                                <span class="arrow">▸</span>
+                                <span>高级设置</span>
+                                <span class="hint">匹配细节与例外</span>
+                            </div>
+                            <div class="advanced-body">
+                                <div class="adv-grid">
+                                    <div class="field">
+                                        <div class="label">匹配范围</div>
+                                        <select>
+                                            <option selected="">全文</option>
+                                            <option>仅正文</option>
+                                            <option>仅标题</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <div class="label">大小写与全半角</div>
+                                        <select>
+                                            <option selected="">忽略差异（推荐）</option>
+                                            <option>严格匹配</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <div class="label">英文匹配粒度</div>
+                                        <select>
+                                            <option selected="">按整词匹配</option>
+                                            <option>按字符包含</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <div class="label">白名单</div>
+                                        <input type="text" placeholder="包含该上下文时不提示，如：引用法律条文原文；多个用分号分隔">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============ ASIDE ============ -->
+                <aside class="aside">
+                    <!-- 填写示例 -->
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div class="panel-title">
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2.5h10v11H3z"></path><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"></path></svg>
+                                规则填写示例
+                            </div>
+                            <span class="hint">可参考以下写法</span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="row"><span class="k">规则名称</span><span class="v">广告极限词审查</span></div>
+                            <div class="row"><span class="k">风险等级</span><span class="v" style="color:#C93A3A;">● 高风险</span></div>
+                            <div class="row"><span class="k">风险归属</span><span class="v">法务</span></div>
+                            <div class="row"><span class="k">审查类型</span><span class="v">敏感词审查</span></div>
+                            <div class="panel-sep"></div>
+                            <div style="color:var(--text-3);margin-bottom:6px;">敏感词</div>
+                            <div class="ex-words">
+                                <span class="ex-w">国家级</span><span class="ex-w">最高级</span><span class="ex-w">第一品牌</span><span class="ex-w">绝对</span><span class="ex-w">100%</span>
+                            </div>
+                            <div style="margin-top:10px;color:var(--text-3);">风险说明</div>
+                            <div class="ex-block">命中《广告法》禁用的极限用语，建议删除或改为可证明的具体表述。</div>
+                        </div>
+                    </div>
+
+                    <!-- 规则自测 -->
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div class="panel-title">
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5l8 5.5-8 5.5z"></path></svg>
+                                规则自测
+                            </div>
+                            <span class="hint">粘贴合同片段试一试</span>
+                        </div>
+                        <div class="panel-body">
+                            <textarea id="trierText" style="min-height:96px;" placeholder="粘贴一段合同内容，实时查看命中情况">本产品为国家级认证产品，销量全行业第一，最终解释权归本公司所有。乙方保证绝对安全，故障率低于0.01%。</textarea>
+                            <div class="trier-result">
+                                <div class="trier-meta">
+                                    <span>命中 <b id="hitCount">0</b> 处</span>
+                                    <span id="hitBadge" class="badge red" style="display:none;">存在风险</span>
+                                    <span id="noHitBadge" class="badge green" style="display:none;">未命中</span>
+                                </div>
+                                <div class="doc-preview" id="docPreview"></div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ---------------- 敏感词 tag input ---------------- */
+let words = ['国家级','最高级','第一品牌','绝对','100%','最终解释权'];
+
+const tagBox = document.getElementById('tagBox');
+const tagInput = document.getElementById('tagInput');
+
+function renderTags(){
+    tagBox.querySelectorAll('.tag').forEach(t=>t.remove());
+    words.forEach((w,i)=>{
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.innerHTML = `<span class="txt" title="${escAttr(w)}">${esc(w)}</span><span class="x" title="删除">×</span>`;
+        tag.querySelector('.x').onclick = ()=>{ words.splice(i,1); renderTags(); renderTrier(); };
+        tagBox.insertBefore(tag, tagInput);
+    });
+    document.getElementById('tagCount').textContent = words.length;
+    document.getElementById('tagErr').classList.remove('show');
+    renderTrier();
+}
+
+function addWords(str){
+    const list = str.split(/[\n\r,，、;；]+/).map(s=>s.trim()).filter(Boolean);
+    if(!list.length) return false;
+    let added = 0, dup = 0;
+    list.forEach(w=>{
+        if(words.includes(w)){ dup++; return; }
+        words.push(w); added++;
+    });
+    renderTags();
+    if(dup && !added){ toast(`「${list[0]}」已存在，请勿重复添加`, true); markDup(list[0]); }
+    else if(dup && added){ toast(`已添加 ${added} 个，跳过重复 ${dup} 个`); }
+    return added>0;
+}
+function markDup(w){
+    const tags = tagBox.querySelectorAll('.tag');
+    tags.forEach(t=>{ if(t.querySelector('.txt').textContent===w) t.classList.add('dup'); });
+    setTimeout(()=>tags.forEach(t=>t.classList.remove('dup')), 600);
+}
+
+tagInput.addEventListener('keydown', e=>{
+    if(e.key==='Enter'){ e.preventDefault(); addWords(tagInput.value); tagInput.value=''; }
+    else if(e.key==='Backspace' && !tagInput.value && words.length){
+        words.pop(); renderTags();
+    }
+});
+tagBox.addEventListener('click', ()=>tagInput.focus());
+
+/* ---------------- 审查类型切换 ---------------- */
+function switchType(v){
+    document.body.dataset.type = v;
+    toast(v==='sens'
+        ? '已切换为「敏感词审查」：纯关键字检索，只需填写敏感词与风险说明'
+        : '已切换为「条款审查」：恢复检索关键字 / 检索规则 / 审查逻辑 / 举例说明 / 修改建议');
+}
+
+/* ---------------- 举例说明（条款审查模式） ---------------- */
+const EXAMPLES = [
+    {type:'审核不通过案例', text:'本产品为国家级认证产品，最终解释权归本公司所有。'},
+    {type:'审核通过案例', text:'本产品已通过国家相关机构认证，认证编号见附件。'}
+];
+function renderExamples(){
+    const box = document.getElementById('exampleList');
+    box.innerHTML = EXAMPLES.map((e,i)=>`
+        <div class="example-row">
+            <select onchange="EXAMPLES[${i}].type=this.value">
+                <option ${e.type==='审核通过案例'?'selected':''}>审核通过案例</option>
+                <option ${e.type==='审核不通过案例'?'selected':''}>审核不通过案例</option>
+            </select>
+            <input type="text" value="${esc(e.text)}" placeholder="请输入合同内容" oninput="EXAMPLES[${i}].text=this.value" />
+            <button class="btn" style="flex:0 0 auto;height:34px;width:34px;padding:0;justify-content:center;" onclick="EXAMPLES.splice(${i},1);renderExamples()" title="删除">✕</button>
+        </div>`).join('');
+}
+function addExample(){ EXAMPLES.push({type:'审核不通过案例', text:''}); renderExamples(); }
+
+/* ---------------- 规则自测 ---------------- */
+function renderTrier(){
+    const text = document.getElementById('trierText').value;
+    if(document.body.dataset.type!=='sens'){ return; }
+    let total = 0;
+    words.forEach(w=>{
+        let from=0,p,n=0;
+        while((p=text.indexOf(w,from))!==-1){ n++; from=p+w.length; }
+        if(n) total+=n;
+    });
+    let html = esc(text);
+    const sorted = [...words].sort((a,b)=>b.length-a.length);
+    if(sorted.length){
+        const re = new RegExp('('+sorted.map(escapeRe).join('|')+')','g');
+        html = html.replace(re, '<span class="hl">$1</span>');
+    }
+    document.getElementById('docPreview').innerHTML =
+        text ? html : '<span class="empty">在上方粘贴合同内容后，这里会实时显示命中位置</span>';
+    document.getElementById('hitCount').textContent = total;
+    document.getElementById('hitBadge').style.display = total ? 'inline-flex' : 'none';
+    document.getElementById('noHitBadge').style.display = total ? 'none' : 'inline-flex';
+}
+function escapeRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escAttr(s){ return esc(s).replace(/"/g,'&quot;'); }
+
+/* ---------------- 保存 ---------------- */
+function save(){
+    const name = document.getElementById('fName');
+    let ok = true;
+    if(!name.value.trim()){ name.classList.add('err'); document.getElementById('fNameErr').classList.add('show'); ok=false; }
+    if(document.body.dataset.type==='sens' && !words.length){
+        document.getElementById('tagErr').classList.add('show'); ok=false;
+    }
+    if(!ok){ toast('还有必填项未完成，请检查标红字段', true); return; }
+    const type = document.body.dataset.type==='sens' ? `，共 ${words.length} 个敏感词` : '';
+    toast(`已保存「${name.value.trim()}」${type}`);
+}
+function clearErr(id){
+    document.getElementById(id).classList.remove('err');
+    const e = document.getElementById(id+'Err'); if(e) e.classList.remove('show');
+}
+
+/* ---------------- toast ---------------- */
+function toast(msg, isErr){
+    const wrap = document.getElementById('toastWrap');
+    const t = document.createElement('div');
+    t.className = 'toast' + (isErr?' err':'');
+    t.innerHTML = (isErr
+        ? '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.8v4M8 11v.1"/></svg>'
+        : '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.4l3.2 3.2L13 4.8"/></svg>') + `<span>${msg}</span>`;
+    wrap.appendChild(t);
+    setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .2s'; setTimeout(()=>t.remove(),220); }, 2200);
+}
+
+/* ---------------- 侧栏分组折叠 ---------------- */
+document.querySelectorAll('[data-toggle=group]').forEach(el=>{
+    el.addEventListener('click',()=>el.parentNode.classList.toggle('collapsed'));
+});
+
+/* ---------------- init ---------------- */
+renderTags();
+renderExamples();
+document.getElementById('trierText').addEventListener('input', renderTrier);
+renderTrier();
+</script>
+
+
+</body></html>
